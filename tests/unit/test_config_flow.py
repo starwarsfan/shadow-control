@@ -1,5 +1,6 @@
 """Tests for Shadow Control config flow."""
 
+import inspect
 from unittest.mock import MagicMock
 
 import pytest
@@ -7,6 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.shadow_control import config_flow
 from custom_components.shadow_control.config_flow import (
     ShadowControlConfigFlowHandler,
 )
@@ -337,3 +339,14 @@ class TestConfigFlow:
 
         assert result["type"] == FlowResultType.CREATE_ENTRY
         assert len(result["options"][TARGET_COVER_ENTITY]) == 3
+
+
+def test_config_flow_does_not_use_deprecated_connection_class():
+    """Regression test for #183: CONN_CLASS_* constants are deprecated in HA.
+
+    Accessing ``config_entries.CONN_CLASS_LOCAL_POLL`` triggers a deprecation
+    warning (removal in HA 2027.5.0), and ``CONNECTION_CLASS`` on a config flow
+    has had no effect for a long time, so it must not be set at all.
+    """
+    assert "CONNECTION_CLASS" not in ShadowControlConfigFlowHandler.__dict__
+    assert "CONN_CLASS_" not in inspect.getsource(config_flow)
