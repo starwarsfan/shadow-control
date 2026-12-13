@@ -1,5 +1,9 @@
 # Changes
 
+## 0.14.1
+### Fixes:
+* Fix #183: Removed the obsolete `CONNECTION_CLASS = CONN_CLASS_LOCAL_POLL` from the config flow. Home Assistant has ignored this attribute for a long time and now logs a deprecation warning for the `CONN_CLASS_LOCAL_POLL` constant, which will be removed in HA 2027.5.0.
+
 ## 0.14.0
 ### New features:
 * New shadow options `S13 Low sun elevation threshold` and `S14 Low sun brightness threshold` (https://github.com/starwarsfan/shadow-control/issues/79): below a configurable sun elevation, a separate (lower) brightness threshold is used to decide whether to close for shadow. This addresses low, blinding sun (e.g. an evening west-facing facade) that still shines directly into the room even though measured brightness has already dropped below the normal S02/S03/S04 threshold. Disabled by default (S13 = 0°).
